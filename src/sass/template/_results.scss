@@ -1,0 +1,1101 @@
+%stat_bubble{
+  p.subtitle{
+    @extend %Manifold-Bold;
+    // font-size:12px;
+    text-align:center;
+    // letter-spacing:1.5px;
+
+    @include breakpoint($bp_desktop) {
+      // font-size:2.8rem;
+      // letter-spacing:.4rem;
+      position:absolute;
+      bottom:0;
+    }
+  }
+  .num_container{
+      // @extend %Larken-Bold;
+      color:white;
+      text-align:center;
+      margin-bottom:10px;
+
+      @include breakpoint($bp_desktop) {
+        // width:100% !important;
+        // margin-bottom:0;
+        // padding-bottom:10rem;
+      }
+
+      .num_sizer{
+        position:relative;
+        // font-size:90px;
+        width:100%;
+        padding-bottom:100%;
+        background-color:red;
+        border-radius:100%;
+
+        @include breakpoint($bp_desktop) {
+          // font-size:9vw;
+        }
+      }
+
+      p.num{
+        // padding-top:8%;
+        display:block;
+        position:absolute;
+        top:0;
+        left:0;
+        right:0;
+        bottom:0;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+      }
+    }
+}
+
+
+%number_bg{
+
+  .number_bg{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    div{
+      position:sticky;
+      top:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      width:100%;
+      height:100vh;
+      height:var(--viewport-height);
+    }
+
+    p{
+
+      @extend %Manifold-Heavy;
+      color:#ff4500;
+      font-size:260px;
+      // letter-spacing:-20px;
+      filter:blur(10px);
+      opacity:.5;
+
+      @include breakpoint($bp_desktop){
+        font-size:100rem;
+        // letter-spacing:-10rem;
+      }
+    }
+  }
+
+}
+
+#results{
+
+  position:relative;
+
+  h1{
+    @extend %Larken-Regular;
+    color:$black;
+  }
+
+  h2{
+    @extend %Manifold-Demi;
+    color:$black;
+    opacity:.5;
+  }
+
+  .result{
+    min-height:100vh;
+    min-height:var(--viewport-height);
+
+
+    position:relative;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    // border-bottom:2px solid red;
+
+    padding:$mobile_below_head_padding $mobile_side_padding $mobile_bottom_padding $mobile_side_padding;
+
+    @include breakpoint($bp_desktop) {
+      padding:$dt_top_padding $dt_side_padding;
+    }
+  }
+
+  .content_left_justify{
+    @include breakpoint($bp_desktop) {
+      width:83%;
+      max-width:1700px;
+
+    }
+  }
+
+
+
+
+
+
+
+
+
+  // RESULT 1 (3 SECTIONS) **********************************************************************
+  #stories_result{
+    position:relative;
+
+    @extend %number_bg;
+    text-align:center;
+
+    .sec1{
+      h1{
+        font-size:66px;
+        line-height:58px;
+        margin-bottom:18px;
+
+        @include breakpoint($bp_desktop) {
+          font-size:16rem;
+          line-height:16rem;
+          letter-spacing:-.4rem;
+          margin-bottom:1rem;
+        }
+      }
+
+      h2{
+        @extend %Larken-Regular;
+        opacity:1;
+        font-size:20px;
+        line-height:1.4;
+
+        @include breakpoint($bp_desktop) {
+          width:60%;
+          font-size:4.6rem;
+          line-height:1.2;
+          color:black;
+          letter-spacing:-0.18rem;
+        }
+      }
+    }
+
+    .sec2{
+      h1{
+        font-size:32px;
+        line-height:34px;
+        text-align:center;
+        @extend %Larken-Bold;
+        letter-spacing:1px;
+
+        @include breakpoint($bp_desktop) {
+          font-size:6rem;
+          line-height:6.6rem;
+          letter-spacing:.2rem;
+        }
+      }
+    }
+
+    .sec3{
+      padding:60px $mobile_side_padding $mobile_top_padding $mobile_side_padding;
+
+      @include breakpoint($bp_desktop) {
+        padding:0 17.5vw;
+        flex-direction:row;
+        justify-content:space-between;
+      }
+
+      .stat_block{
+        @extend %stat_bubble;
+
+        display:flex;
+        align-items:center;
+        flex-direction:column;
+        margin-bottom:50px;
+        position:relative;
+
+        @include breakpoint($bp_mobile){
+          width:70%;
+        }
+        @include breakpoint($bp_desktop) {
+          width:50%;
+          margin-bottom:0;
+          // flex-grow:3;
+          // margin:0 4vw;
+        }
+
+        p.subtitle{
+          font-size:12px;
+          @include breakpoint($bp_desktop) {
+            font-size:2.8rem;
+            letter-spacing:.4rem;
+          }
+        }
+
+        .num_container{
+          @extend %Larken-Bold;
+
+          @include breakpoint($bp_desktop) {
+            // width:100% !important;
+            margin-bottom:0;
+            padding-bottom:10rem;
+          }
+
+          .num_sizer{
+            background-color:red;
+            font-size:90px;
+            @include breakpoint($bp_desktop) {
+              font-size:9vw;
+            }
+          }
+          p.num{
+            padding-top:8%;
+          }
+        }
+
+        &:last-of-type{
+          margin-bottom:0;
+        }
+
+
+      }
+
+    }
+  }
+
+
+
+
+  // RESULT 2 - MAPS **********************************************************************
+  #reach_result{
+
+    position:relative;
+
+    // align-items:stretch;
+    //
+    //
+    // @include breakpoint($bp_desktop) {
+    //     align-items:center;
+    // }
+
+
+    .sticky{
+      position:absolute;
+      top:0;
+      left:0;
+      height:100%;
+      width:100%;
+    }
+
+    .sticky_inner{
+      position:sticky;
+      top:0;
+
+      min-height:100vh;
+      min-height:var(--viewport-height);
+
+      display:flex;
+      flex-direction:column;
+      align-items:stretch;
+      justify-content:center;
+
+      padding:$mobile_below_head_padding $mobile_side_padding $mobile_bottom_padding $mobile_side_padding;
+
+      @include breakpoint($bp_desktop) {
+          align-items:center;
+          padding:$dt_top_padding $dt_side_padding;
+      }
+    }
+
+    .spacer{
+      width:100%;
+      height:100vh;
+      height:var(--viewport-height);
+      scroll-snap-align:start;
+      scroll-snap-stop: always;
+    }
+
+
+
+    .content_left_justify{
+      @include breakpoint($bp_desktop) {
+        display:flex;
+        align-items:center;
+      }
+    }
+
+    .copy{
+      //min-height:216px;
+      @include breakpoint($bp_desktop) {
+        padding-right:4rem;
+        flex-shrink:2;
+        // align-self:stretch;
+        align-self:flex-start;
+        // padding-top:4rem;
+        padding-top:8rem;
+        display:flex;
+        flex-direction:column;
+        justify-content:flex-end;
+        min-width:27vw;
+      }
+
+      h1{
+        font-size:28px;
+        margin-bottom:10px;
+
+        span.num_people{
+          color:$orange;
+          @extend %Manifold-Demi;
+          font-size:36px;
+          text-transform:uppercase;
+        }
+
+        span.ethnicityComp{
+          text-transform:capitalize;
+        }
+
+        @include breakpoint($bp_desktop) {
+          font-size:5rem;
+          line-height:5.8rem;
+          margin-bottom:8rem;
+
+          span.num_people{
+            font-size:15rem;
+            line-height:15rem;
+          }
+        }
+      }
+    }
+
+
+    #reach_map{
+      position:relative;
+      padding:20px 0;
+      margin-bottom:10px;
+
+      @include breakpoint($bp_desktop) {
+        width:100%;
+        padding:0px 0 10rem 0;
+        margin-bottom:0;
+
+      }
+
+      img{
+        z-index:5;
+      }
+
+      .overlay{
+        padding:20px 0;
+        position:absolute;
+        top:0;
+        left:0;
+        z-index:10;
+        height:100%;
+        overflow:hidden;
+        border-right:2px solid black;
+
+        @include breakpoint($bp_desktop) {
+            padding:0 0 10rem 0;
+            border-right:5px solid black;
+        }
+
+        img{
+          height:100%;
+        }
+      }
+    }
+
+
+
+    .bottom_content{
+      color:rgba(0,0,0,.6);
+
+      p{
+        @extend %Manifold-Demi;
+        font-size:14px;
+        line-height:20px;
+      }
+      @include breakpoint($bp_desktop) {
+       // margin-top:-6rem;
+        // width:83%;
+        max-width:1700px;
+        p{
+          font-size:2rem;
+          line-height:2.8rem;
+        }
+      }
+    }
+  }
+
+
+
+  // RESULT 4 - NEWS OUTLETS **********************************************************************
+  #news_outlets{
+
+    .result{
+      justify-content:flex-start;
+      padding:200px $mobile_side_padding $mobile_top_padding $mobile_side_padding;
+
+      @include breakpoint($bp_desktop) {
+        justify-content:center;
+        padding:$dt_top_padding $dt_side_padding;
+      }
+    }
+
+
+    h1{
+      color:$orange;
+      text-align:center;
+      font-size:28px;
+      letter-spacing:-.5px;
+      margin-bottom:40px;
+      @include breakpoint($bp_desktop) {
+        font-size:5rem;
+        letter-spacing:-.2rem;
+        letter-spacing:0;
+        margin-bottom:9rem;
+      }
+    }
+
+    .outlets{
+      // columns:3 auto;
+      text-align:center;
+      // width:100%;
+      position:relative;
+      // columns:3 auto;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+
+      @include breakpoint($bp_desktop) {
+        width:65%;
+      }
+
+      .img{
+        width:33%;
+        // width:30%;
+        padding:0 5px 20px 5px;
+        display:inline-block;
+
+        @include breakpoint($bp_desktop) {
+          width:16.66%;
+          padding:0 3rem 8rem 3rem;
+        }
+      }
+
+      img{
+        width:100%;
+        // background-size: 100%;
+        background-size: 853.333%;
+        // background-image: url('https://assets.areyoupressworthy.com/images/placeholder_news_sprite.png');
+
+        background-image: url('https://assets.areyoupressworthy.com/images/results/news_sprite.png');
+
+
+
+      }
+    }
+
+    .news_asset{
+
+    }
+
+    // .news_asset-1-copy { background-position: 0 0%; background-size: 100%; }
+    // .news_asset-1 { background-position: 0 33.333333%; background-size: 100%; }
+    // .news_asset-2-copy { background-position: 0 66.666667%; background-size: 100%; }
+    // .news_asset-2 { background-position: 0 100%; background-size: 100%; }
+
+    .11alive {background-position: 13.4956% 0.104548%; background-size: 853.333%; }
+    .6abc-action-news {background-position: 0.110619% 0.104548%; background-size: 853.333%; }
+    .abc {background-position: 40.2655% 0.104548%; background-size: 853.333%; }
+    .abc-33-40 {background-position: 26.8805% 0.104548%; background-size: 853.333%; }
+    .abc13-com {background-position: 67.0354% 0.104548%; background-size: 853.333%; }
+    .abc15-arizona {background-position: 80.4204% 0.104548%; background-size: 853.333%; }
+    .abc7-kabc {background-position: 53.6504% 0.104548%; background-size: 853.333%; }
+    .al-com {background-position: 93.8053% 0.104548%; background-size: 853.333%; }
+    .boston-com {background-position: 0.110619% 7.26607%; background-size: 853.333%; }
+    .business-insider {background-position: 13.4956% 7.26607%; background-size: 853.333%; }
+    .buzzfeed {background-position: 26.8805% 7.26607%; background-size: 853.333%; }
+    .cbs {background-position: 67.0354% 7.26607%; background-size: 853.333%; }
+    .cbs-baltimore {background-position: 40.2655% 7.26607%; background-size: 853.333%; }
+    .cbs-los-angeles {background-position: 53.6504% 7.26607%; background-size: 853.333%; }
+    .chicago-sun-times {background-position: 80.4204% 7.26607%; background-size: 853.333%; }
+    .chicago-tribune {background-position: 93.8053% 7.26607%; background-size: 853.333%; }
+    .cleveland-19-news {background-position: 0.110619% 14.4276%; background-size: 853.333%; }
+    .cnn {background-position: 13.4956% 14.4276%; background-size: 853.333%; }
+    .daily-news {background-position: 26.8805% 14.4276%; background-size: 853.333%; }
+    .forbes {background-position: 40.2655% 14.4276%; background-size: 853.333%; }
+    .fox {background-position: 80.4204% 14.4276%; background-size: 853.333%; }
+    .fox-35-orlando {background-position: 67.0354% 14.4276%; background-size: 853.333%; }
+    .fox-8 {background-position: 53.6504% 14.4276%; background-size: 853.333%; }
+    .fox2now-com {background-position: 93.8053% 14.4276%; background-size: 853.333%; }
+    .fox5vegas-com {background-position: 0.110619% 21.5891%; background-size: 853.333%; }
+    .houston-cronicle {background-position: 13.4956% 21.5891%; background-size: 853.333%; }
+    .huffpost {background-position: 26.8805% 21.5891%; background-size: 853.333%; }
+    .kabb-fox-san-antonio {background-position: 40.2655% 21.5891%; background-size: 853.333%; }
+    .kare11-com {background-position: 53.6504% 21.5891%; background-size: 853.333%; }
+    .kctv-5 {background-position: 67.0354% 21.5891%; background-size: 853.333%; }
+    .kens5-com {background-position: 80.4204% 21.5891%; background-size: 853.333%; }
+    .kgun-tv {background-position: 93.8053% 21.5891%; background-size: 853.333%; }
+    .khou-com {background-position: 0.110619% 28.7507%; background-size: 853.333%; }
+    .kmov-com {background-position: 13.4956% 28.7507%; background-size: 853.333%; }
+    .kpix-tv {background-position: 26.8805% 28.7507%; background-size: 853.333%; }
+    .ksl-com {background-position: 40.2655% 28.7507%; background-size: 853.333%; }
+    .kstu-tv {background-position: 53.6504% 28.7507%; background-size: 853.333%; }
+    .ktla-tv {background-position: 67.0354% 28.7507%; background-size: 853.333%; }
+    .ktvu-tv {background-position: 80.4204% 28.7507%; background-size: 853.333%; }
+    .la-times {background-position: 93.8053% 28.7507%; background-size: 853.333%; }
+    .lexington-herald-leader {background-position: 0.110619% 35.9122%; background-size: 853.333%; }
+    .masslive-com {background-position: 13.4956% 35.9122%; background-size: 853.333%; }
+    .miami-herald-premium {background-position: 26.8805% 35.9122%; background-size: 853.333%; }
+    .nbc {background-position: 40.2655% 35.9122%; background-size: 853.333%; }
+    .necn {background-position: 53.6504% 35.9122%; background-size: 853.333%; }
+    .new-york-times {background-position: 67.0354% 35.9122%; background-size: 853.333%; }
+    .news12 {background-position: 80.4204% 35.9122%; background-size: 853.333%; }
+    .npr {background-position: 93.8053% 35.9122%; background-size: 853.333%; }
+    .ny-post {background-position: 0.110619% 43.0737%; background-size: 853.333%; }
+    .orlando-sentinel {background-position: 13.4956% 43.0737%; background-size: 853.333%; }
+    .patch {background-position: 26.8805% 43.0737%; background-size: 853.333%; }
+    .pennlive-com {background-position: 40.2655% 43.0737%; background-size: 853.333%; }
+    .radio-com {background-position: 53.6504% 43.0737%; background-size: 853.333%; }
+    .stamfordadvocate-com {background-position: 67.0354% 43.0737%; background-size: 853.333%; }
+    .star-telegram {background-position: 80.4204% 43.0737%; background-size: 853.333%; }
+    .startribune-com {background-position: 93.8053% 43.0737%; background-size: 853.333%; }
+    .syracuse-com {background-position: 0.110619% 50.2352%; background-size: 853.333%; }
+    .tampa-bay-times {background-position: 13.4956% 50.2352%; background-size: 853.333%; }
+    .the-arizona-republic {background-position: 26.8805% 50.2352%; background-size: 853.333%; }
+    .the-boston-globe {background-position: 40.2655% 50.2352%; background-size: 853.333%; }
+    .the-charlotte-observer {background-position: 53.6504% 50.2352%; background-size: 853.333%; }
+    .the-mercury-news {background-position: 67.0354% 50.2352%; background-size: 853.333%; }
+    .the-news-and-observer {background-position: 80.4204% 50.2352%; background-size: 853.333%; }
+    .the-seattle-times {background-position: 93.8053% 50.2352%; background-size: 853.333%; }
+    .trib-live {background-position: 0.110619% 57.3968%; background-size: 853.333%; }
+    .usa-today {background-position: 13.4956% 57.3968%; background-size: 853.333%; }
+    .wall-street-journal {background-position: 26.8805% 57.3968%; background-size: 853.333%; }
+    .washington-post {background-position: 40.2655% 57.3968%; background-size: 853.333%; }
+    .wate-tv {background-position: 53.6504% 57.3968%; background-size: 853.333%; }
+    .wcsc-tv {background-position: 67.0354% 57.3968%; background-size: 853.333%; }
+    .wdrb-41-louisville {background-position: 80.4204% 57.3968%; background-size: 853.333%; }
+    .wfaa-com {background-position: 93.8053% 57.3968%; background-size: 853.333%; }
+    .wfld-tv {background-position: 0.110619% 64.5583%; background-size: 853.333%; }
+    .wgrz-com {background-position: 13.4956% 64.5583%; background-size: 853.333%; }
+    .whbq-tv {background-position: 26.8805% 64.5583%; background-size: 853.333%; }
+    .wlos-abc-13 {background-position: 40.2655% 64.5583%; background-size: 853.333%; }
+    .wls-tv {background-position: 53.6504% 64.5583%; background-size: 853.333%; }
+    .wmaq-tv {background-position: 67.0354% 64.5583%; background-size: 853.333%; }
+    .wnyw-tv {background-position: 80.4204% 64.5583%; background-size: 853.333%; }
+    .wsls-tv {background-position: 93.8053% 64.5583%; background-size: 853.333%; }
+    .wtvf-tv {background-position: 0.110619% 71.7198%; background-size: 853.333%; }
+    .wvue-tv {background-position: 13.4956% 71.7198%; background-size: 853.333%; }
+    .wyff-4-com {background-position: 26.8805% 71.7198%; background-size: 853.333%; }
+    .yahoo-entertainment {background-position: 40.2655% 71.7198%; background-size: 853.333%; }
+    .yahoo-news {background-position: 53.6504% 71.7198%; background-size: 853.333%; }
+
+  }
+
+
+
+
+
+
+  // RESULT 6 - LEAST TO MOST GRAPH **********************************************************************
+  #least_most_chart{
+
+    position:relative;
+
+    .backdrop{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:5;
+      background-image:url('https://assets.areyoupressworthy.com/images/results/mobile_least_most_backdrop.png');
+      background-size:cover;
+      background-position:bottom;
+
+      @include breakpoint($bp_desktop) {
+        background-image:url('https://assets.areyoupressworthy.com/images/results/dt_least_most_backdrop.png');
+      }
+    }
+
+
+    // padding:136px 12px 200px 12px;
+
+    @include breakpoint($bp_desktop) {
+      padding:$dt_below_head_padding $dt_side_padding $dt_top_padding $dt_side_padding;
+    }
+
+    h1{
+      @extend %Larken-Regular;
+      color:black;
+      text-align:left;
+      font-size:26px;
+      line-height:1;
+      letter-spacing:-1px;
+      margin-bottom:18px;
+      // padding:0 20px;
+
+      @include breakpoint($bp_desktop) {
+        font-size:4.8rem;
+        letter-spacing:-.2rem;
+        margin-bottom:1.5rem;
+      }
+    }
+
+    p{
+      @extend %Larken-Regular;
+      color:black;
+      text-align:left;
+      font-size:22px;
+      line-height:1;
+      letter-spacing:-1px;
+      margin-bottom:80px;
+
+      @include breakpoint($bp_desktop) {
+        margin-bottom:0;
+        font-size:2.8rem;
+        letter-spacing:0;
+      }
+    }
+
+    .inner{
+      width:100%;
+      position:relative;
+      z-index:10;
+
+      @include breakpoint($bp_desktop) {
+        width:100%;
+        max-width:1540px;
+      }
+      @include breakpoint($bp_wide1) {
+        width:88%;
+      }
+      @include breakpoint($bp_wide2) {
+        width:78%;
+      }
+    }
+
+    #map_top{
+      position:relative;
+      margin-bottom:60px;
+      @include breakpoint($bp_desktop) {
+        margin-bottom:5rem;
+      }
+      .bg{
+        width:100%;
+      }
+      .overlay{
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+      }
+    }
+
+    #dt_least_most_dat{
+      height:100%;
+      position:absolute;
+      top:0;
+      transform-origin:center 90%;
+
+      img{
+        height:100%;
+      }
+
+      .copy{
+        position:absolute;
+        top:41%;
+        @extend %Manifold-Bold;
+        color:white;
+        font-size:30px;
+        left:0;
+        width:100%;
+        text-align:center;
+        line-height:0;
+      }
+    }
+
+    #mobile_least_most_dat{
+      height:100%;
+      position:absolute;
+      top:0;
+      transform-origin:center 90%;
+      // transform-origin:20% 70%;
+
+      img{
+        height:100%;
+      }
+
+      .copy{
+        position:absolute;
+        top:30.5%;
+        @extend %Manifold-Bold;
+        color:white;
+        font-size:21px;
+        left:0;
+        width:100%;
+        text-align:center;
+        line-height:0;
+      }
+    }
+  }
+
+
+
+
+  // REAL CASES RESULT **********************************************************************
+  #real_case{
+    text-align:center;
+
+    h1{
+      @extend %Larken-Regular;
+      font-size:26px;
+      margin-bottom:10px;
+
+      @include breakpoint($bp_desktop) {
+        font-size:4.7rem;
+        margin-bottom:1.2rem;
+      }
+    }
+
+    h2{
+      @extend %Larken-Regular;
+      font-size:18px;
+      opacity:1;
+      margin-bottom:10px;
+
+      @include breakpoint($bp_desktop) {
+        font-size:3rem;
+        letter-spacing:-.1rem;
+        margin-bottom:3rem;
+      }
+    }
+
+    .sub{
+      @extend %Manifold-Bold;
+      font-size:14px;
+
+      letter-spacing:1px;
+
+      a{
+        color:$orange;
+      }
+
+      @include breakpoint($bp_desktop) {
+        font-size:1.8rem;
+        letter-spacing:.3rem;
+      }
+
+    }
+
+    .swiper{
+      width:100%;
+
+      margin-bottom:20px;
+
+      @include breakpoint($bp_desktop) {
+          width:73%;
+          // margin-bottom:4rem;
+          margin-bottom:2rem;
+      }
+
+      .swiper-pagination{
+        height:10px;
+        margin-bottom:10px;
+
+        @include breakpoint($bp_desktop) {
+          display:none;
+        }
+
+        .swiper-pagination-bullet{
+          width:8px;
+          height:8px;
+          display:inline-block;
+          border-radius:8px;
+          border:1px solid black;
+
+          margin:0 8px;
+
+          &.swiper-pagination-bullet-active{
+            background-color:$orange;
+            border:none;
+          }
+        }
+      }
+    }
+
+    .slide_inner{
+
+      cursor:pointer;
+
+      img{
+        width:60%;
+        margin-bottom:20px;
+
+      }
+
+      .data{
+
+        @extend %Larken-Regular;
+
+        h3{
+          color:$orange;
+          font-size:24px;
+          margin-bottom:6px;
+        }
+
+        p{
+          font-size:16px;
+        }
+      }
+
+      &:hover{
+        img{
+          filter: grayscale(0%);
+        }
+        .data{
+          opacity:1;
+        }
+      }
+
+      @include breakpoint($bp_desktop) {
+        img{
+          width:100%;
+          margin-bottom:2rem;
+          filter: grayscale(65%);
+          transition:filter .4s;
+        }
+        .data{
+          opacity:0;
+          transition:opacity .4s;
+
+          h3{
+            font-size:3.2rem;
+            margin-bottom:1rem;
+          }
+          p{
+            font-size:2.2rem;
+            text-transform:none;
+          }
+        }
+
+      }
+
+    }
+
+  }
+
+
+
+
+  // RESULT 6 - NEW SHARE **********************************************************************
+  #share_new{
+
+    position:relative;
+
+    @include breakpoint($bp_desktop) {
+      // padding:$dt_below_head_padding $dt_side_padding $dt_top_padding $dt_side_padding;
+      padding:12rem $dt_side_padding $dt_top_padding $dt_side_padding;
+    }
+
+    h1{
+      @extend %Larken-Regular;
+      color:black;
+      text-align:left;
+      font-size:26px;
+      line-height:1.15;
+      letter-spacing:-1px;
+      margin-bottom:10px;
+      // padding:0 20px;
+
+      @include breakpoint($bp_desktop) {
+        font-size:4.5rem;
+        letter-spacing:-.2rem;
+        margin-bottom:3.2rem;
+      }
+    }
+
+    p{
+      @extend %Larken-Regular;
+      color:black;
+      text-align:left;
+      font-size:14px;
+      line-height:1.3;
+      // letter-spacing:-1px;
+      margin-bottom:20px;
+
+      @include breakpoint($bp_desktop) {
+        margin-bottom:0;
+        font-size:2.4rem;
+        letter-spacing:0;
+
+        margin-bottom:6rem;
+      }
+    }
+
+    p span{
+      @extend %Manifold-Bold;
+      text-transform:uppercase;
+    }
+
+    .inner{
+      width:100%;
+      position:relative;
+      z-index:10;
+
+
+
+      @include breakpoint($bp_desktop) {
+        width:100%;
+        max-width:1540px;
+
+
+      }
+      @include breakpoint($bp_wide1) {
+        width:80%;
+      }
+      @include breakpoint($bp_wide2) {
+        // width:78%;
+      }
+    }
+
+    .cols{
+      @include breakpoint($bp_desktop) {
+        display:flex;
+      //  align-items:center;
+        align-items:flex-end;
+         margin-bottom:8rem;
+        //margin-bottom:4rem;
+      }
+    }
+
+    .col{
+      // width:50%;
+      // border:2px solid black;
+
+      @include breakpoint($bp_desktop) {
+        &.left{
+          padding-right:10rem;
+          // width:47%;
+          width:50%;
+        }
+        &.right{
+          // width:53%;
+          width:50%;
+        }
+      }
+    }
+
+    .social_row{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:3rem;
+
+      &.no_margin{
+        margin-bottom:0;
+      }
+
+      .button{
+        display:block;
+        width:calc(50% - 1.2rem);
+
+        a{
+          transition:transform .3s;
+          transform: scale(1) translate3d( 0, 0, 0) perspective(1px);
+
+          text-indent:-9999px;
+          display:block;
+          background-repeat:no-repeat;
+          background-size:contain;
+          width:100%;
+          padding-bottom:20%;
+
+          &:hover{
+              transform: scale(1.08) translate3d( 0, 0, 0) perspective(1px);
+          }
+
+          &.personal_share_facebook{
+            background-image:url('https://assets.areyoupressworthy.com/images/results/SHARE_FB.svg');
+          }
+          &.personal_share_linkedin{
+            background-image:url('https://assets.areyoupressworthy.com/images/results/SHARE_LI.svg');
+          }
+          &.personal_share_twitter{
+            background-image:url('https://assets.areyoupressworthy.com/images/results/SHARE_TWIT.svg');
+          }
+          &.share_download{
+            background-image:url('https://assets.areyoupressworthy.com/images/results/SHARE_IG.svg');
+          }
+        }
+      }
+    }
+
+    .share_image_container{
+      width:100%;
+      // overflow:hidden;
+      position:relative;
+
+      margin-bottom:20px;
+
+      @include breakpoint($bp_desktop) {
+        margin-bottom:0;
+      }
+
+      img.bg{
+        width:100%;
+      }
+      img.overlay{
+        width:90.2%;
+        position:absolute;
+        top:32%;
+        left:4.7%;
+        filter: drop-shadow(3px 3px 3px #999);
+      }
+    }
+
+    .learn_more_container{
+      margin-top:24px;
+      padding-bottom:$mobile_top_padding;
+      display:flex;
+      justify-content:center;
+
+      @include breakpoint($bp_desktop) {
+        margin:0;
+        padding:0;
+      }
+    }
+
+    a#learn_more_hidden_page{
+      color:$orange;
+      @extend %Manifold-Bold;
+      font-size:13px;
+      letter-spacing:1.8px;
+      text-transform:uppercase;
+
+      display:inline-block;
+      text-align:center;
+
+      cursor:pointer;
+      // background-color:yellow;
+
+      padding-right:32px;
+      background-image:url('https://assets.areyoupressworthy.com/images/right_arrow_orange.svg');
+      background-repeat:no-repeat;
+      background-size:18px auto;
+      background-position:right;
+
+      @include breakpoint($bp_desktop) {
+        font-size:2.2rem;
+        letter-spacing:.32rem;
+        padding-right:4.4rem;
+        background-size:3.2rem auto;
+      }
+    }
+
+  }
+
+
+}

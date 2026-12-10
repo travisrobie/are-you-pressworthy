@@ -1,0 +1,724 @@
+html, body{
+	font-size:6.5px;
+	font-family:sans-serif;
+
+	overflow:hidden;
+
+	@include breakpoint($bp_wide1) {
+		font-size:8px;
+	}
+
+	@include breakpoint($bp_wide2) {
+		font-size:9.5px;
+	}
+
+	&.preload *{
+		transition:none !important;
+	}
+}
+
+
+header{
+	position:fixed;
+
+	z-index:140;
+
+	pointer-events:none;
+
+
+	padding:$mobile_top_padding $mobile_side_padding 0 $mobile_side_padding;
+	height:100px;
+	width:100%;
+
+	display:flex;
+	justify-content:space-between;
+
+	@include breakpoint($bp_desktop) {
+		padding:$dt_top_padding 0 0 $dt_side_padding;
+		width:auto;
+		height:auto;
+	}
+
+	h1{
+		text-indent:-999px;
+		width:98px;
+		height:50px;
+		background-image:url('https://assets.areyoupressworthy.com/images/logo.svg');
+		background-size:contain;
+		background-repeat:no-repeat;
+
+		pointer-events:auto;
+
+		cursor:pointer;
+
+		@include breakpoint($bp_desktop) {
+			width:20rem;
+			height:10rem;
+
+
+
+		}
+	}
+
+	#nav_toggle{
+
+		width:50px;
+		height:40px;
+		cursor:pointer;
+		padding-top:0px;
+		transition:padding-top .2s;
+
+		pointer-events:auto;
+
+		@include breakpoint($bp_mobile_ls){
+			display:none;
+		}
+
+		.burger-icon{
+			@include burger(50px, 2px, 4px, #000);
+			display:block;
+			margin:0;
+
+			&.dark_mode{
+				@include burger(50px, 2px, 4px, $light_grey);
+			}
+		}
+
+		&.open{
+			padding-top:13px;
+			.burger-icon{
+				@include burger-to-cross(#000);
+			}
+		}
+	}
+
+}
+
+
+
+nav#main{
+
+	background-color:$light-grey;
+	position:fixed;
+	height:0;
+	width:100%;
+	top:0;
+	overflow:hidden;
+	display:block;
+	padding:0;
+	z-index:135;
+
+	transition:height .3s, padding-top .3s;
+	opacity:1;
+
+
+	&.open{
+		height:100%;
+		padding-top:20vh;
+	}
+
+	@include breakpoint($bp_desktop) {
+		transition:opacity 1s;
+		&.fadeOut{
+			opacity:0;
+			pointer-events:none;
+		}
+	}
+
+}
+
+
+ul#main_nav{
+
+	@extend %Manifold-Demi;
+
+	text-align:center;
+
+	font-size:24px;
+	letter-spacing:5px;
+
+	height:46vh;
+	margin-bottom:10vh;
+	display:flex;
+	flex-direction:column;
+	justify-content:space-between;
+	opacity:1;
+	transition:opacity 5s;
+
+	color:black;
+
+	@include breakpoint($bp_mobile_ls) {
+		height:30vh;
+		margin-bottom:20vh;
+	}
+
+	li{}
+
+
+	@include breakpoint($bp_desktop) {
+		// text-align:right;
+		display:block;
+		position:fixed;
+		right:calc(#{$dt_side_padding} + 10px);
+		bottom:calc(#{$dt_bottom_padding} + 2.5rem);
+		height:auto;
+
+
+		&.dark_mode li a{
+			display:none;
+			//color:#666;
+		}
+
+		&.hidden{
+			opacity:0;
+		}
+
+		font-size:1.6rem;
+		letter-spacing:.28rem;
+
+		margin:0;
+
+		li{
+			display:inline-block;
+			white-space:nowrap;
+			cursor:pointer;
+
+			margin-left:3rem;
+
+			&#link_about{
+				transition:opacity 1s;
+				&.fadeOut{
+					opacity:0;
+					pointer-events:none;
+				}
+			}
+
+			a{
+				transition:color .2s;
+
+				&:hover{
+					color:$orange;
+				}
+			}
+
+		}
+	}
+}
+
+
+ul#social_nav{
+
+	display:flex;
+	justify-content:space-around;
+
+	margin-bottom:7vh;
+
+	// padding:0 30px;
+
+
+
+	li{
+
+		width:34px;
+		height:34px;
+		// background-color:black;
+		text-indent:-999px;
+
+		background-size:100% auto;
+	  background-repeat:no-repeat;
+
+		background-position:top left;
+
+		cursor:pointer;
+
+	  &.share_facebook{
+	    // background-image:url('https://assets.areyoupressworthy.com/images/facebook-square-brands.svg');
+			background-image:url('https://assets.areyoupressworthy.com/images/gen_share_facebook.svg');
+	  }
+	  &.share_twitter{
+	    // background-image:url('https://assets.areyoupressworthy.com/images/twitter-brands.svg');
+			background-image:url('https://assets.areyoupressworthy.com/images/gen_share_twitter.svg');
+	  }
+	  &.share_linkedin{
+	    // background-image:url('https://assets.areyoupressworthy.com/images/linkedin-brands.svg');
+			background-image:url('https://assets.areyoupressworthy.com/images/gen_share_linkedin.svg');
+	  }
+	}
+
+	@include breakpoint($bp_desktop) {
+		margin-bottom:0;
+		opacity:1;
+		transition:opacity 1s;
+
+		&.dark_mode li{
+			background-position:bottom left;
+		}
+
+		&.fadeOut{
+			opacity:0;
+			pointer-events:none;
+		}
+
+		display:block;
+		position:fixed;
+		bottom:$dt_bottom_padding;
+		left:$dt_side_padding;
+		font-size:2rem;
+
+		li{
+			margin-top:3.6rem;
+			width:2.8rem;
+			height:2.8rem;
+			text-indent:-999px;
+
+		}
+	}
+}
+
+p#copyright{
+	@extend %Manifold-Demi;
+	color:#666;
+	text-transform:uppercase;
+	text-align:center;
+	font-size:11px;
+	letter-spacing:2px;
+	// display:none;
+
+	@include breakpoint($bp_desktop) {
+		color:#999;
+		display:block;
+		position:fixed;
+		right:calc(#{$dt_side_padding} + 10px);
+		bottom:$dt_bottom_padding;
+		height:auto;
+
+		text-align:right;
+
+		&.dark_mode{
+			display:none;
+		}
+
+		&.hidden{
+			opacity:0;
+		}
+
+		font-size:1.2rem;
+		letter-spacing:.28rem;
+
+		margin:0;
+
+		// li{
+		// 	display:inline-block;
+		// 	white-space:nowrap;
+		// 	cursor:pointer;
+		//
+		// 	&:hover{
+		// 		text-decoration:underline;
+		// 	}
+		// }
+	}
+}
+
+main{
+
+	z-index:50;
+	position:relative;
+	width:100%;
+
+	height:100vh;
+
+
+	@include breakpoint($bp_mobile) {
+		height:var(--viewport-height);
+	}
+
+	scroll-snap-type: y mandatory;
+	overflow-y:scroll;
+	overflow-x:hidden;
+	display:block;
+}
+
+
+
+// #about, #learn_more ***************************************
+.about_layout{
+	position:fixed;
+	width:100%;
+	top:0;
+	left:100%;
+	transition:left .3s;
+
+	height:var(--viewport-height);
+	background-image:url('https://assets.areyoupressworthy.com/images/about_bg.jpg');
+	z-index:130;
+
+	overflow-y:scroll;
+
+	padding:135px $mobile_side_padding $mobile_top_padding $mobile_side_padding;
+
+	&.active{
+		left:0;
+	}
+
+	@include breakpoint($bp_desktop) {
+		padding:$dt_below_head_padding $dt_side_padding $dt_bottom_padding $dt_side_padding;
+	}
+
+	article{
+		display:flex;
+		align-items:center;
+		flex-direction:column;
+		margin-bottom:60px;
+		position:relative;
+
+		@include breakpoint($bp_desktop) {
+			margin-bottom:10rem;
+		}
+	}
+
+	a.back{
+		margin-bottom:30px;
+		align-self:flex-start;
+
+		@extend %Manifold-Demi;
+
+		cursor:pointer;
+
+		font-size:11px;
+		color:$light_grey;
+		text-decoration:none;
+		letter-spacing:2px;
+
+		padding-left:26px;
+		background-image:url('https://assets.areyoupressworthy.com/images/left_arrow_grey.svg');
+		background-repeat:no-repeat;
+		background-size:16px auto;
+		background-position:left;
+
+		@include breakpoint($bp_desktop) {
+			position:absolute;
+			align-self:auto;
+			top:1rem;
+			left:50%;
+			margin-left:-64rem;
+			font-size:2.2rem;
+			letter-spacing:.3rem;
+			padding-left:4.8rem;
+			background-size:3.2rem auto;
+		}
+	}
+
+	h1{
+		color:$orange;
+		@extend %Larken-Regular;
+		text-align:center;
+		font-size:56px;
+		line-height:58px;
+		margin-bottom:30px;
+		@include breakpoint($bp_desktop) {
+			font-size:13rem;
+			letter-spacing:-.6rem;
+			line-height:13rem;
+			margin-bottom:6.5rem;
+		}
+	}
+	h2{
+		color:$orange;
+		@extend %Larken-Regular;
+		text-align:center;
+		font-size:40px;
+		line-height:40px;
+		margin-bottom:30px;
+
+		&.left{
+			text-align:left;
+		}
+
+		span.small_mobile{
+			font-size:30px;
+		}
+		@include breakpoint($bp_desktop) {
+			span.small_mobile{
+				font-size:inherit;
+			}
+			font-size:6.5rem;
+			letter-spacing:-.2rem;
+			line-height:6.5rem;
+			margin-bottom:6.5rem;
+
+			&.left{
+				text-align:center;
+			}
+		}
+	}
+	p, .video_outer{
+		color:white;
+		@extend %Larken-Thin;
+		font-size:15px;
+		line-height:25px;
+		margin-bottom:24px;
+		width:100%;
+
+		em{
+			font-style:italic;
+		}
+
+		a{
+			color:white;
+			text-decoration:underline;
+		}
+
+		sup{
+			vertical-align:super;
+			font-size:11px;
+		}
+
+
+
+		@include breakpoint($bp_desktop) {
+			font-size:2.5rem;
+			line-height:3.7rem;
+			width:60%;
+			margin-bottom:4rem;
+
+			&.center{
+				text-align:center;
+			}
+
+			sup{
+				font-size:1.6rem;
+			}
+		}
+
+		@include breakpoint($bp_wide1) {
+			width:55%;
+		}
+
+		@include breakpoint($bp_wide2) {
+			width:50%;
+		}
+
+		strong{
+			@extend %Larken-Bold;
+		}
+	}
+
+
+}
+
+
+#down_arrow{
+	width:40px;
+	height:30px;
+	left:calc(50% - 25px);
+	background-image:url('https://assets.areyoupressworthy.com/images/down_arrow.svg');
+	background-size:contain;
+	background-repeat:no-repeat;
+	background-position:50% 0;
+	position:fixed;
+	bottom:10px;
+	z-index:55;
+	// display:none;
+
+	animation-name:swing;
+	animation-direction:alternate;
+	animation-iteration-count:infinite;
+	animation-duration:1s;
+	animation-timing-function:ease-in-out;
+
+	cursor:pointer;
+
+	@include breakpoint($bp_desktop){
+		width:7rem;
+		height:6.5rem;
+		left:calc(50% - 4rem);
+		bottom:20px;
+	}
+
+	@keyframes swing {
+		0% {
+			background-position:50% 0%;
+		}
+		100% {
+			background-position:50% 100%;
+		}
+	}
+
+	@include breakpoint($bp_desktop){
+		@keyframes swing {
+			0% {
+				background-position:50% 50%;
+			}
+			100% {
+				background-position:50% 100%;
+			}
+		}
+	}
+
+}
+
+
+
+
+#backgrounds{
+	// display:none;
+
+	position:fixed;
+	top:0;
+	left:0;
+	width:100%;
+	z-index:20;
+	height:100vh;
+
+	>div{
+		position:absolute;
+		top:-10%;
+		left:-10%;
+		background-size:cover;
+		background-position:center;
+		width:120%;
+		height:120%;
+		opacity:0;
+
+		overflow:hidden;
+
+		.bg{
+			width:100%;
+			height:100%;
+			background-size:cover;
+			background-position:center;
+
+			// transform:scale(1);
+			// background-color:red;
+
+			animation-iteration-count: infinite;
+			animation-timing-function: ease-in-out;
+			animation-duration:60s;
+			animation-name:breath;
+
+			@keyframes breath {
+			    0% { transform:scale(1); }
+			    50% { transform:scale(1.2); }
+			    100% { transform:scale(1); }
+			}
+		}
+
+		&.active, &#grained{
+			opacity:1;
+		}
+
+		&.bg1 .bg{
+			background-image:url('https://assets.areyoupressworthy.com/images/backgrounds/Muslim-Woman.jpg');
+
+			// &.half_opacity{
+			// 	&::before{
+			// 		content:' ';
+			// 		position:absolute;
+			// 		width:100%;
+			// 		height:100%;
+			// 		background-color:rgba(255,255,255,0.5);
+			// 		top:0;
+			// 		left:0;
+			// 	}
+			// }
+
+			&.alt_bg{
+				background-image:url('https://assets.areyoupressworthy.com/images/backgrounds/Black-Woman.jpg');
+			}
+
+		}
+
+		// &.bg1_duplicate .bg{
+		// 	background-image:url('https://assets.areyoupressworthy.com/images/backgrounds/Muslim-Woman.jpg');
+		// }
+
+		&.bg2 .bg{
+			background-image:url('https://assets.areyoupressworthy.com/images/backgrounds/White-Man.jpg');
+		}
+
+		&.bg3 .bg{
+			background-image:url('https://assets.areyoupressworthy.com/images/backgrounds/Black-Woman.jpg');
+		}
+
+		&.bg4 .bg{
+			background-image:url('https://assets.areyoupressworthy.com/images/backgrounds/White-Woman.jpg');
+
+			&.alt_bg{
+				background-image:url('https://assets.areyoupressworthy.com/images/backgrounds/Black-Woman.jpg');
+			}
+		}
+
+		&.bg4_duplicate .bg{
+			background-image:url('https://assets.areyoupressworthy.com/images/backgrounds/White-Woman.jpg');
+		}
+
+		&.bg5 .bg{
+			background-image:url('https://assets.areyoupressworthy.com/images/backgrounds/White-Woman-BG.jpg');
+		}
+
+	}
+}
+
+#progress_bar{
+	z-index:125;
+	position:fixed;
+	top:0;
+	left:0;
+
+	height:var(--viewport-height);
+	width:6px;
+
+	.bar{
+		width:100%;
+		height:0%;
+		background: linear-gradient(0deg, rgba(255,71,28,1) 0%, rgba(255,71,28,0) 100%);
+	}
+
+	@include breakpoint($bp_desktop){
+		width:8px;
+	}
+}
+
+
+#rotate_phone{
+	position:fixed;
+	display:none;
+	top:0;
+	left:0;
+	width:100%;
+	height:100vh;
+	z-index:130;
+	background-image:url('https://assets.areyoupressworthy.com/images/backgrounds/BG-Landing.jpg');
+	background-size:contain;
+	background-color:$light-grey;
+
+	img{
+		width:144px;
+		margin-bottom:54px;
+	}
+
+	h1{
+		@extend %Larken-Regular;
+		font-size:28px;
+		color:$grey;
+	}
+
+	@include breakpoint($bp_mobile_ls){
+		display:flex;
+		justify-content:center;
+		align-items:center;
+		flex-direction: column;
+	}
+}
+
+
+
+#loader{
+	position:fixed;
+	top:0;
+	left:0;
+	width:100%;
+	height:100vh;
+	z-index:500;
+	background-color:white;
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="809" height="605" viewBox="0 0 809 605">
+  <defs>
+    <clipPath id="clip-path">
+      <circle id="Ellipse_40" data-name="Ellipse 40" cx="44" cy="44" r="44" fill="#686868"/>
+    </clipPath>
+  </defs>
+  <g id="Group_23589" data-name="Group 23589" transform="translate(-926 -238)">
+    <rect id="Rectangle_7705" data-name="Rectangle 7705" width="809" height="605" transform="translate(926 238)" fill="#fff"/>
+    <rect id="Rectangle_7706" data-name="Rectangle 7706" width="205" height="24" transform="translate(1060 298)" fill="#a2a2a2"/>
+    <rect id="Rectangle_7708" data-name="Rectangle 7708" width="733" height="18" transform="translate(964 370)" fill="#a2a2a2"/>
+    <rect id="Rectangle_7709" data-name="Rectangle 7709" width="733" height="16" transform="translate(964 395)" fill="#a2a2a2"/>
+    <path id="Path_23589" data-name="Path 23589" d="M43.873,0A43.873,43.873,0,1,1,0,43.873,43.873,43.873,0,0,1,43.873,0Z" transform="translate(956.83 264.33)" fill="#ff471c"/>
+    <ellipse id="Ellipse_39" data-name="Ellipse 39" cx="14.5" cy="15.5" rx="14.5" ry="15.5" transform="translate(986 286)" fill="#d7d7d7"/>
+    <g id="Mask_Group_156" data-name="Mask Group 156" transform="translate(957 264)" clip-path="url(#clip-path)">
+      <path id="Rectangle_7707" data-name="Rectangle 7707" d="M17,0h0A17,17,0,0,1,34,17V37a0,0,0,0,1,0,0H0a0,0,0,0,1,0,0V17A17,17,0,0,1,17,0Z" transform="translate(27 53)" fill="#d7d7d7"/>
+    </g>
+  </g>
+</svg>

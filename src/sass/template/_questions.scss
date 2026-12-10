@@ -1,0 +1,771 @@
+#questions{
+	// height:100vh;
+	overflow:hidden;
+	width:100%;
+  min-height:100vh;
+	min-height:var(--viewport-height);
+
+  scroll-snap-align: start;
+	scroll-snap-stop: always;
+  position:relative;
+
+	display:flex;
+  flex-direction:column;
+
+
+
+	@include breakpoint($bp_mobile_ls) {
+		scroll-snap-align: start end;
+	}
+
+	#questions_spacer{
+	  // background-color:yellow;
+		min-height:$mobile_below_head_padding;
+		max-height:$mobile_below_head_padding;
+
+		@include breakpoint($bp_desktop) {
+			flex-grow:20;
+			min-height:$dt_top_padding;
+			max-height:$dt_below_head_padding;
+		}
+	}
+
+
+	#questions_flex{
+		flex-grow:1;
+	  // background-color:red;
+	  display:flex;
+	  flex-direction:column;
+	  justify-content:space-between;
+
+		padding-bottom:30px;
+
+		@include breakpoint($bp_desktop) {
+			padding-bottom:7rem;
+		}
+	}
+
+	#questions_inner{
+		margin:20px 0;
+		@include breakpoint($bp_desktop) {
+			margin:3rem 0;
+		}
+	}
+
+
+  #questions_slide_container{
+    width:600%;
+    position:relative;
+    left:0;
+  }
+
+
+  #question_toolbar{
+    display:block;
+    z-index:10;
+
+    width:100%;
+
+    padding:0 $mobile_side_padding;
+
+    opacity:0;
+    transition:opacity 1s;
+		pointer-events:none;
+
+    &.active{
+      opacity:1;
+			pointer-events:all;
+    }
+
+		&.disabled{
+			pointer-events:none !important;
+		}
+
+    @include breakpoint($bp_desktop) {
+      padding:0 $dt_side_padding;
+    }
+
+    .toolbar{
+      display:flex;
+      justify-content:space-between;
+      width:100%;
+      // max-width:400px;
+
+
+
+      @include breakpoint($bp_desktop) {
+        width:66%;
+        // margin-bottom:7rem;
+        max-width:9999px;
+        margin:0 auto;
+      }
+    }
+
+    a.back{
+      opacity:1;
+      transition:opacity .4s;
+
+      &.fadeOut{
+        opacity:0;
+      }
+
+      // flex:1;
+      @extend %Manifold-Bold;
+
+      cursor:pointer;
+
+      font-size:11px;
+      color:black;
+      text-decoration:none;
+      letter-spacing:2px;
+
+      padding-left:26px;
+      background-image:url('https://assets.areyoupressworthy.com/images/left_arrow.svg');
+      background-repeat:no-repeat;
+      background-size:16px auto;
+      background-position:left;
+
+      @include breakpoint($bp_desktop) {
+        font-size:2.2rem;
+        letter-spacing:.3rem;
+        padding-left:4.8rem;
+        background-size:3.2rem auto;
+      }
+    }
+
+    .q_indicator{
+      >div{
+        display:inline-block;
+        width:8px;
+        height:8px;
+        border-radius:8px;
+        border:1px solid black;
+        margin:0 6px;
+        background-color:rgba(0,0,0,0);
+
+        transition:background-color .4s, border .4s;
+
+        @include breakpoint($bp_desktop) {
+          width:1.6rem;
+          height:1.6rem;
+          margin:0 1rem;
+        }
+
+        &.active{
+          background-color:$orange;
+          border:none;
+        }
+      }
+    }
+
+    .placeholder{
+      // flex:1;
+			width:60px;
+			@include breakpoint($bp_desktop) {
+				width:11rem;
+			}
+    }
+  }
+
+
+  #question_next{
+
+    display:flex;
+    width:100%;
+
+    justify-content:center;
+
+    z-index:15;
+    opacity:0;
+    transition:opacity 1s;
+
+		pointer-events:none;
+
+    &.active{
+      opacity:1;
+			pointer-events:all;
+    }
+
+		&.disabled{
+			pointer-events:none !important;
+		}
+
+    @include breakpoint($bp_desktop) {
+
+    }
+
+    a.next{
+      @extend %Manifold-Bold;
+
+      font-size:11px;
+      color:black;
+      text-decoration:none;
+      letter-spacing:2px;
+
+      padding:9px 36px;
+      border-radius:20px;
+      border:1px solid black;
+
+      cursor:pointer;
+
+      transition:background-color .4s;
+
+      &.active{
+        background-color:rgba(255,255,255,.7);
+      }
+
+      span{
+        padding-right:36px;
+        background-image:url('https://assets.areyoupressworthy.com/images/right_arrow.svg');
+        background-repeat:no-repeat;
+        background-size:15px auto;
+        background-position:right;
+      }
+
+      @include breakpoint($bp_desktop) {
+        font-size:2.2rem;
+        letter-spacing:.3rem;
+        padding:2rem 7rem;
+        border-radius:4rem;
+
+        span{
+          padding-right:7.5rem;
+          background-size:3.2rem auto;
+        }
+
+      }
+
+    }
+  }
+
+
+
+
+
+  // QUESTION CONTAINER ***************************************
+  .question{
+    float:left;
+    width:16.666%;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+
+		padding:0 $mobile_side_padding;
+
+    @include breakpoint($bp_desktop) {
+			padding:0 $dt_side_padding 0 $dt_side_padding;
+    }
+
+  }
+
+
+
+  // QUESTION TEXT AND INPUT *******************************************************************
+  h1{
+    color:white;
+
+    @extend %Larken-Regular;
+
+    font-size:66px;
+    line-height:58px;
+    text-align:center;
+    opacity:.7;
+
+    pointer-events:none;
+    user-select:none;
+
+		position:relative;
+		z-index:5;
+
+    @include breakpoint($bp_desktop) {
+      font-size:15rem;
+      line-height:.9;
+    }
+  }
+
+  input{
+		position:relative;
+		z-index:10;
+    // pointer-events:auto;
+
+    @extend %Manifold-Demi;
+
+    background:none;
+    text-align:center;
+    // border-bottom:1px solid $orange;
+    color:$orange;
+
+    width:100%;
+
+    &::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+      color: $orange;
+      opacity: .45; /* Firefox */
+    }
+
+    &:-ms-input-placeholder { /* Internet Explorer 10-11 */
+      color: $orange;
+      opacity: .45;
+    }
+
+    &::-ms-input-placeholder { /* Microsoft Edge */
+      color: $orange;
+      opacity: .45;
+    }
+  }
+
+
+
+  // PROMPT, NEXT BUTTON ************************************************
+  p.required{
+    @extend %Manifold-Bold;
+    color:$orange;
+    font-size:15px;
+    letter-spacing:1.6px;
+    margin-top:24px;
+
+    @include breakpoint($bp_desktop) {
+      font-size:2.2rem;
+      letter-spacing:.35rem;
+      margin-top:1rem;
+    }
+  }
+
+	// PROMPT, NEXT BUTTON ************************************************
+  p.subtext{
+		@extend %Larken-Regular;
+		color:black;
+		text-align:center;
+		line-height:1.2;
+
+		font-size:12px;
+
+		margin-top:10px;
+		// margin-bottom:30px;
+
+
+    @include breakpoint($bp_desktop) {
+      font-size:2.4rem;
+      // letter-spacing:.35rem;
+      margin-top:2rem;
+    }
+  }
+
+
+
+  // CHOICES ************************************************
+  .choices{
+    width:100%;
+		text-align:center;
+
+		display:flex;
+		flex-wrap:wrap;
+
+    p{
+      @extend %Manifold-Demi;
+      color:black;
+      opacity:.5;
+			transform: scale(1) translate3d( 0, 0, 0) perspective(1px);
+      cursor:pointer;
+
+			// transform-style:preserve-3d;
+
+      text-transform:uppercase;
+      transition:opacity .5s, color .5s, transform .5s, filter .5s;
+
+			// text-align:center;
+			filter: blur(0px);
+
+			display:flex;
+			align-items:center;
+			justify-content:center;
+
+
+			&.blurBack{
+				// transform: scale(0.8) translate3d( 0, 0, 0) perspective(1px);
+				filter: blur(2px);
+				opacity:.35;
+				transform: scale(.96) translate3d( 0, 0, 0) perspective(1px);
+			}
+
+      &:hover{
+        transform: scale(1.12) translate3d( 0, 0, 0) perspective(1px);
+				opacity:.8;
+				filter: blur(0px);
+      }
+
+			&.active{
+        opacity:1;
+        color:$orange;
+        transform: scale(1.12) translate3d( 0, 0, 0) perspective(1px);
+      }
+
+      &:last-of-type{
+        margin-bottom:0;
+      }
+    }
+  }
+
+
+	// COPY ************************************************
+	.q_copy{
+		p{
+      @extend %Larken-Thin;
+      color:black;
+			text-align:center;
+			line-height:1.6;
+
+			font-size:16px;
+
+			margin-bottom:30px;
+
+			strong{
+				@extend %Larken-Bold;
+			}
+
+			em{
+				font-style:italic;
+			}
+
+			@include breakpoint($bp_desktop) {
+	      font-size:2.8rem;
+				margin-bottom:3.8rem;
+				line-height:1.5;
+				// width:45%;
+
+			}
+		}
+	}
+
+
+  // QUESTIO N SPECIFIC STYLES *****************************************************************
+
+	#intro_screen{
+
+		justify-content:center;
+
+    h1{
+			@extend %Larken-Thin;
+	    color:$grey;
+
+      font-size:15px;
+      line-height:25px;
+      text-align:center;
+      position:relative;
+      padding-top:40px;
+      margin-bottom:30px;
+			opacity:1;
+
+      &::before{
+        position:absolute;
+        top:0;
+        display:block;
+        height:3px;
+        background-color:$orange;
+        width:46%;
+        left:27%;
+        content:" ";
+      }
+
+      em{
+        font-style:italic;
+      }
+
+      @include breakpoint($bp_desktop) {
+
+        font-size:2.6rem;
+        line-height:3.8rem;
+        width:40%;
+        padding-top:6rem;
+        margin-bottom:4rem;
+
+				margin-top:5vh;
+
+        &::before{
+          width:20rem;
+          left:calc(50% - 10rem);
+          height:6px;
+        }
+      }
+
+
+    }
+
+
+    h2{
+			@extend %Larken-Bold;
+	    color:$black;
+
+      text-align:center;
+      font-size:15px;
+      line-height:25px;
+      margin-bottom:30px;
+
+      @include breakpoint($bp_desktop) {
+
+        font-size:2.6rem;
+        line-height:3.8rem;
+        width:40%;
+
+        margin-bottom:4.6rem;
+
+      }
+    }
+
+    a#link_goto_questions{
+      color:$orange;
+      @extend %Manifold-Bold;
+      font-size:14px;
+      letter-spacing:1.4px;
+
+      cursor:pointer;
+
+      padding-right:26px;
+      background-image:url('https://assets.areyoupressworthy.com/images/right_arrow_orange.svg');
+      background-repeat:no-repeat;
+      background-size:18px auto;
+      background-position:right;
+
+      @include breakpoint($bp_desktop) {
+        font-size:2.2rem;
+        letter-spacing:.32rem;
+        padding-right:4.4rem;
+        background-size:3.2rem auto;
+      }
+
+    }
+
+
+  }
+
+
+  #question_age{
+    h1{
+      width:75%;
+    }
+    input{
+      font-size:77px;
+      margin-top:-50px;
+
+      @include breakpoint($bp_desktop) {
+        margin-top:-17rem;
+        font-size:28rem;
+      }
+    }
+  }
+
+  #question_location{
+
+
+    h1{
+      width:80%;
+    }
+    input{
+      font-size:40px;
+
+      margin-top:-32px;
+
+      @include breakpoint($bp_desktop) {
+        margin-top:-9.5rem;
+        font-size:13rem;
+      }
+    }
+  }
+
+  #question_gender{
+
+    .choices{
+      margin-top:22px;
+
+			columns:2 auto;
+
+      @include breakpoint($bp_desktop) {
+        margin-top:6rem;
+        width:auto;
+      }
+
+      p{
+        font-size:20px;
+        margin-bottom:30px;
+
+				width:50%;
+        @include breakpoint($bp_desktop) {
+          font-size:6rem;
+          margin-bottom:6rem;
+          font-size:3.8rem;
+          margin-bottom:5.6rem;
+          white-space:nowrap;
+        }
+      }
+    }
+  }
+
+
+  #question_ethnicity{
+		margin-bottom:-16px;
+		@include breakpoint($bp_desktop) {
+			margin-bottom: -5rem;
+		}
+
+    .choices{
+      margin-top:0;
+			// columns:2 auto;
+			margin-top:16px;
+
+      @include breakpoint($bp_desktop) {
+        margin-top:1.6rem;
+        width:80%;
+				// columns:3 auto;
+      }
+      @include breakpoint($bp_wide1) {
+    		width:60%;
+    	}
+
+			@include breakpoint($bp_wide2) {
+    		width:50%;
+    	}
+
+      p{
+        font-size:15px;
+        margin-bottom:12px;
+				width:50%;
+
+
+
+        @include breakpoint($bp_desktop) {
+          font-size:2.6rem;
+          margin-bottom:2.7rem;
+
+					width:33.333%;
+        }
+      }
+    }
+  }
+
+  #question_results_loader{
+    position:relative;
+    padding:80px $mobile_side_padding 80px $mobile_side_padding;
+
+    @include breakpoint($bp_desktop) {
+      padding:calc(10rem + 6vh) $dt_side_padding;
+    }
+
+    justify-content:center;
+
+    h1{
+      color:$orange;
+      font-size:24px;
+      @extend %Larken-Bold;
+      width:80%;
+      line-height:26px;
+      opacity:.7;
+      @include breakpoint($bp_desktop) {
+        font-size:6.6rem;
+        line-height:7rem;
+        width:100%;
+      }
+    }
+
+    p{
+      margin-top:26px;
+      @extend %Manifold-Demi;
+      font-size:18px;
+      letter-spacing:2px;
+      opacity:.5;
+      @include breakpoint($bp_desktop) {
+        margin-top:3.4rem;
+        font-size:2.8rem;
+        letter-spacing:.4rem;
+      }
+    }
+
+    #results_load_icon{
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      position:absolute;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      img{
+        width:90%;
+        animation: rotate 10s infinite;
+        animation-timing-function: linear;
+
+        @include breakpoint($bp_desktop) {
+          width:30%;
+        }
+      }
+    }
+  }
+
+}
+
+@keyframes rotate {
+  0%   {transform: rotate(360deg); }
+  100% {transform: rotate(0deg);}
+}
+
+
+
+
+// PLACES AUTOCOMPLETE *****************************************************************
+
+.pac-container{
+	width:74% !important;
+	left:13% !important;
+	@include breakpoint($bp_desktop) {
+		width:40% !important;
+		left:30% !important;
+	}
+	border:1px solid $orange;
+	background:none;
+
+	&::after{
+		display:none !important;
+	}
+}
+
+.pac-item{
+	font-size:14px;
+	padding:8px;
+	line-height:auto;
+	text-align:center;
+	border-bottom:1px solid $orange;
+	border-top:none;
+	@extend %Manifold-Medium;
+	background-color:rgba(255,255,255,.7);
+	transition:background-color .2s;
+
+	&:last-of-type{
+		border-bottom:none;
+	}
+
+	@include breakpoint($bp_desktop) {
+		padding:1.4rem 0;
+		font-size:2.8rem;
+	}
+}
+
+.pac-item-selected{
+	background-color:white;
+}
+
+.pac-item-query{
+	font-size:14px;
+	@extend %Manifold-Demi;
+	@include breakpoint($bp_desktop) {
+		font-size:2.8rem;
+	}
+}
+
+.pac-matched{
+	@extend %Manifold-Bold;
+}
+
+.pac-icon{
+	display:none;
+}

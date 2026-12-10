@@ -1,0 +1,86 @@
+//
+// BREAKPOINTS
+//
+
+// $bp_mobile_small: (max-width 359px) (orientation portrait);
+//
+// $bp_mobile_large: (min-width 360px) (max-width 739px) (orientation portrait);
+// $bp_mobile_large_ls:(min-width 569px) (max-width 739px) (orientation landscape);
+
+// $ls:(orientation landscape);
+// $bp_tablet: 740px;
+
+
+
+$bp_mobile: max-width 896px;
+$bp_mobile_ls: (max-width 896px) (orientation landscape);
+$bp_desktop: 897px;
+
+$bp_desktop_narrow:(min-width 897px) (max-height 728px); //728
+
+$bp_height1:(min-height 1000px);
+$bp_wide1: 1414px;
+$bp_wide1_narrow:(min-width 1300px) (max-height 878px);//878
+
+$bp_height2:(min-height 1200px);
+$bp_wide2: 1700px;
+$bp_wide2_narrow:(min-width 1700px) (max-height 1112px);//1028
+
+
+
+$mobile_side_padding: 24px;
+$mobile_top_padding: 34px;
+$mobile_top_padding: 34px;
+$mobile_bottom_padding: 50px;
+
+$mobile_below_head_padding: 100px;
+$mobile_header: 100px;
+
+// $dt_header: 10rem;
+
+$dt_side_padding: 5.2rem;
+$dt_top_padding: 7.4rem;
+$dt_below_head_padding: 22rem;
+$dt_bottom_padding: 8rem;
+
+%dt_left_justify_container{
+  @include breakpoint($bp_desktop) {
+    width:83%;
+    max-width:1700px;
+    display:flex;
+    align-items:center;
+  }
+}
+
+
+$orange:#FF471C;
+$black:black;
+// $grey:#666;
+$grey:#313131;
+$light_grey:#B9B9B9;
+$red:#FF3000;
+$light-grey:#e2e2e2;
+
+.interaction-disabled{
+	pointer-events:none;
+}
+
+.mobile_only{
+  @include breakpoint($bp_desktop) {
+    display:none !important;
+  }
+}
+
+.desktop_only{
+  @include breakpoint($bp_mobile) {
+    display:none !important;
+  }
+}
+
+.hidden{
+	display:none !important;
+}
+
+.keep_together{
+  white-space:nowrap;
+}

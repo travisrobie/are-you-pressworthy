@@ -1,0 +1,19 @@
+@import "./partials/reset";
+
+@import "./partials/mixins";
+
+@import "./vendor/breakpoint/breakpoint";
+@import "./partials/base_styles";
+@import "./partials/fonts";
+
+
+@import "./vendor/burger";
+@import "./vendor/swiper";
+// @import "./vendor/locomotive-scroll";
+
+
+@import "./template/main";
+@import "./template/landing";
+@import "./template/questions";
+@import "./template/results";
+@import "./template/social-share";

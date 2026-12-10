@@ -1,0 +1,51 @@
+#landing{
+
+
+  #landing_screen{
+
+
+    min-height:var(--viewport-height);
+
+    scroll-snap-align: start;
+    position:relative;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+
+    padding:$mobile_below_head_padding $mobile_side_padding $mobile_bottom_padding $mobile_side_padding;
+
+    @include breakpoint($bp_desktop) {
+      padding:$dt_top_padding $dt_side_padding;
+    }
+
+    h1{
+      @extend %Larken-Thin;
+      color:$grey;
+      text-indent:-9999px;
+      display:inline-block;
+      background-image:url("../images/landing_copy.svg");
+      background-repeat:no-repeat;
+      width:80%;
+      margin-left:5%;
+      padding-bottom:80px;
+
+      span{
+        display:block;
+        width:100%;
+        padding-bottom:127%;
+      }
+
+      @include breakpoint($bp_desktop) {
+        width:30%;
+        max-width:600px;
+        // margin:0;
+        padding:0;
+      }
+    }
+  }
+
+
+}

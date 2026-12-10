@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MMFCHBS');</script>
+    <!-- End Google Tag Manager -->
+
+    <title>AreYouPressworthy.com</title>
+    <meta name="description" content="See how the press would cover you if you went missing. Calculate your coverage, and join the fight for equality."/>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="shortcut icon" href="https://assets.areyoupressworthy.com/images/favicon.png" type="image/x-icon">
+    <link rel="icon" href="https://assets.areyoupressworthy.com/images/favicon.ico"/>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AreYouPressworthy.com">
+    <meta name="twitter:description" content="See how the press would cover you if you went missing. Calculate your coverage, and join the fight for equality.">
+
+
+    <meta property="og:type" content="website">
+    <meta property="og:image:height" content="638">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:description" content="See how the press would cover you if you went missing. Calculate your coverage, and join the fight for equality.">
+
+
+    {% if route != null %}
+      <meta property="og:title" content="If I went missing, {{ route|replace({'_': '.'}) }}% of Americans would hear my story. Calculate your press value based on current reporting.">
+      <meta property="og:url" content="{{ hostname }}/{{ route|trim }}">
+      <meta property="og:image" content="https://assets.areyoupressworthy.com/images/social/{{ route|trim }}.jpg">
+      <meta name="twitter:image" content="https://assets.areyoupressworthy.com/images/social/{{ route|trim }}.jpg">
+    {% else %}
+      <meta property="og:title" content="AreYouPressworthy.com">
+      <meta property="og:url" content="{{ hostname }}">
+      <meta property="og:image" content="https://assets.areyoupressworthy.com/images/generic_share.jpg?2">
+      <meta name="twitter:image" content="https://assets.areyoupressworthy.com/images/generic_share.jpg?2">
+    {% endif %}
+
+    <link href="./css/master.css" type="text/css" rel="stylesheet">
+
+  </head>
+  <body class="preload" id="body">
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MMFCHBS"height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="loader"></div>
+
+    <header id="main_header">
+      <h1 id="logo">Columbia Journalism Review</h1>
+      <div id="nav_toggle" class="mobile_only">
+        <span class="burger-icon"></span>
+      </div>
+    </header>
+
+    <nav id="main">
+      <ul id="main_nav">
+        <li class="mobile_only" id="link_home">
+          <a aria-label="home">HOME</a>
+        </li>
+        <li id="link_about">
+          <a aria-label="about">ABOUT</a>
+        </li>
+        <li id="link_privacy">
+          <a href="https://www.cjr.org/about_us/privacy_policy.php" target="_blank" aria-label="privacy policy">PRIVACY POLICY</a>
+        </li>
+      </ul>
+      <ul id="social_nav">
+        <li aria-label="share on twitter" class="share_twitter">Twitter</li>
+        <li aria-label="share on facebook" class="share_facebook">Facebook</li>
+        <li aria-label="share on linkedin" class="share_linkedin">Linkedin</li>
+      </ul>
+      <p id="copyright">&copy; Copyright 2022 Columbia Journalism Review</p>
+    </nav>
+
+    <main id="main_container">
+
+      <section id="landing" class="-hidden">
+        <div class="landing_block" id="landing_screen">
+          <h1>
+            <span>How much press are you worth?</span></h1>
+        </div>
+
+      </section>
+
+      <section id="questions" class="-hidden">
+
+        <div id="questions_spacer"></div>
+
+        <div id="questions_flex">
+
+          <div id="question_toolbar">
+            <div class="toolbar">
+              <a class="back">BACK</a>
+              <div class="q_indicator">
+                <div class="active"></div>
+                <div></div>
+                <div></div>
+                <div></div>
+              </div>
+              <div class="placeholder"></div>
+            </div>
+          </div>
+
+          <div id="questions_inner">
+
+            <div id="questions_slide_container">
+
+              <div id="intro_screen" class="question">
+
+                  <h1>When someone goes
+                  <a id="social_share_test">missing</a>
+                  in America, the amount of press their case receives varies by
+                  <em>their race, their sex, and their location</em>
+                  - a systematic bias often termed
+                  <em>&ldquo;Missing White
+                  <span class="keep_together">Woman Syndrome&rdquo;</span></em>.</h1>
+                  <h2>This website calculates your press value based on current reporting in America, to expose this bias and to
+                  <span class="keep_together">advocate for change.</span></h2>
+                  <a id="link_goto_questions">CALCULATE MY PRESS VALUE</a>
+
+              </div>
+
+            <div class="question" id="question_age">
+                <h1>
+                <span>What's<br>your age?</span></h1>
+                <input tabindex="-1" autocomplete="off" name="age" id="input_age" maxlength="2" placeholder="MY AGE">
+                <p class="subtext">The older you are, the less chance you <br class="mobile_only">have of being covered in the news.</p>
+              </div>
+
+              <div class="question" id="question_gender">
+                <h1>What's<br class="desktop_only">your gender?</h1>
+                <div class="choices">
+
+                  <p data-val="male">Male</p>
+                  <p data-val="female">Female</p>
+                  <p data-val="non_binary">Non-binary</p>
+                  <p data-val="not_defined">Prefer not <br class="mobile_only">to say</p>
+
+                </div>
+                <p class="subtext">Data shows that men have a lower chance <br class="mobile_only">of being reported on by the press.</p>
+              </div>
+
+              <div class="question" id="question_location">
+                <h1>Where do <br class="desktop_only">you live?</h1>
+                <input tabindex="-1" autocomplete="off" name="loc" id="input_location" placeholder="CITY, STATE">
+                <p class="subtext">People in urban areas have a higher chance of <br>being reported on than people in rural areas.</p>
+              </div>
+
+              <div class="question" id="question_ethnicity">
+                <h1>What's
+                  <br class="desktop_only">your ethnicity?</h1>
+                  <div class="choices">
+                  <p data-val="hispanic">Latino/Hispanic</p>
+                  <p data-val="white">White</p>
+                  <p data-val="asian">Middle Eastern/<br>North African</p>
+                  <p data-val="black">Black/<br>African American</p>
+                  <p data-val="pacific">Hawaiian/<br>Pacific Islander</p>
+                  <p data-val="multi">Multi-racial</p>
+                  <p data-val="asian">Asian</p>
+                  <p data-val="indian">Indigenous American/<br>Alaska Native</p>
+                  <p data-val="uncertain">Prefer not to say</p>
+                </div>
+                <p class="subtext">Data shows that White people have the highest chance of being covered in the press, <br class="desktop_only">with Black and Hispanic people having the lowest.</p>
+              </div>
+
+              <div class="question" id="question_results_loader">
+                <div id="results_load_icon">
+                <img src="https://assets.areyoupressworthy.com/images/results_loader.svg" alt="Results Loading">
+                </div>
+                <h1>The results you are about to see <br class="desktop_only">are drawn from current reporting <br class="desktop_only">on missing people in <span class="keep_together">the US</span></h1>
+                <p>RESULTS LOADING</p>
+              </div>
+
+            </div>
+            <!-- #question_slide -->
+
+          </div>
+          <!-- #question_inner -->
+
+          <div id="question_next">
+            <a class="next">
+              <span>NEXT</span></a>
+          </div>
+
+        </div>
+      </section>
+
+       {# include 'results_prepop.twig' only #}
+        <section id="results" class="hidden"></section>
+
+    </main>
+
+    <section id="about" class="about_layout">
+      <article>
+        <a class="back" id="about_back_btn">BACK</a>
+        <h2>About
+          <br><span class="small_mobile">AreYouPressworthy.com</span>
+        </h2>
+        <div class="video_outer">
+          <div style="padding:56.25% 0 0 0;position:relative;width:100%;">
+            <iframe id="about_video" src="https://player.vimeo.com/video/758851544?h=e991e17b95" frameborder="0" allow="fullscreen" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+          </div>
+        </div>
+      </article>
+      <article>
+        <h2>What is Columbia
+          <br>Journalism Review?
+        </h2>
+        <p>Columbia Journalism Review is a magazine, published bi-annually by the Columbia Graduate School of Journalism. Globally, this publication is considered the most respected voice in press analysis, shaping the ideas that make media leaders and
+          journalists smarter about their work, and more informed about their industry.
+        </p>
+        <p>Historically, Columbia Journalism Review has acted as a media watchdog and advocate - a role that is critical in today’s world and fitting for an organization dedicated to being the intellectual leader in the rapidly changing world of journalism.</p>
+      </article>1
+      <article>
+        <h2>Our current focus?
+          <br>Media bias surrounding coverage of
+          <br class="desktop_only">missing persons.</h2>
+        <p>The number of people who know of a person’s disappearance has a major impact on their chances of being found.
+        </p>
+        <p>Unfortunately, the amount of coverage a missing person receives is often influenced by various demographic information such as race, age, sex, and even geographic location. In other words, who you are and what you look like can determine if your
+          case dominates news headlines for months or never makes an appearance at all.
+        </p>
+        <p>Columbia Journalism Review believes it's time for change. Who you are and what you look like should not determine your likelihood of being found.</p>
+      </article>
+      <article>
+        <h2>Methodology
+          <br class="desktop_only">of this platform?</h2>
+        <p>Our analysis and model is based on a representative sample of 3,630 news stories about missing persons out of 19,561 collected by Meltwater Jan-Nov 2021. Of this sample, 2,383 stories concerned one or more specific missing individuals, covering
+          735 unique missing persons who were identified and categorized by age, gender, race / ethnicity, and geography. Missing persons were then cross-referenced with the NAMUS database for the same period. Meltwater identified the publisher of the story,
+          the potential reach of that news outlet, and social sharing for each story.</p>
+        <p>For questions, please contact <a href="mailto:everyoneispressworthy@gmail.com">everyoneispressworthy@gmail.com</a> </p>
+      </article>
+    </section>
+
+    <section id="learn_more" class="about_layout">
+      <article>
+        <a class="back" id="learnmore_back_btn">BACK</a>
+        <h2 class="left">How much coverage <br class="desktop_only">are you worth?</h2>
+        <p class="center">By Kyle Pope</p>
+        <p>In 2004, speaking at a panel discussion, the late Gwen Ifill characterized the media’s approach to covering people who have gone missing as &ldquo;missing white woman syndrome.&rdquo; &ldquo;If there’s a missing white woman, you’re going to cover that, every day,&rdquo; Ifill said, to little notice at the time.</p>
+        <p>In the two decades since, the term has attracted wider attention, as well as academic studies and media critiques. Shortly after Ifill’s comments, Jon Stewart claimed, satirically, to have come up with an algorithm dictating media coverage of missing people: <em>Family Income x (Abductee Cuteness ÷ Skin Color)2 + Length of Abduction x Media Savvy of Grieving Parents3.</em></p>
+        <p>Ifill&rsquo;s term has ebbed and flowed with the headlines; its most recent resurgence came in 2021, following the disappearance of Gabby Petito while on a road trip with her boyfriend.</p>
+        <p>What doesn&rsquo;t change is the media&rsquo;s insistence on reverting to the same coverage habits, 20 years after Ifill first called it out. The sad fact remains that in the United States, white people, particularly white women, garner much more media coverage when they go missing than any other group, significantly out of proportion to the number of cases. That means that time and again, media outlets are making judgments –often misguided judgments, not informed by data – about which missing persons cases to cover and which to ignore. And those coverage decisions have a significant influence on whether those people are found. In effect, newsrooms are making decisions on whose lives are worthy of attention– almost always resulting in coverage that is unrepresentative of the problem.<br>
+        The National Missing and Unidentified Persons System (NamUs) is a database run by the US Department of Justice to track people who go missing in the country. Its online resource, under the headline &ldquo;The Nation&rsquo;s Silent Mass Disaster,&rdquo; tracks more than 600,000 people who go missing in the United States every year. While many of them are quickly found, tens of thousands are not. About 4,400 unidentified bodies are recovered each year, with approximately 1,000 of those bodies remaining unidentified after one year. According to the Black and Missing Foundation, about 38 percent of people who go missing in the country are Black, much higher than the US Black population of about 14 percent. Cases involving Native Americans show similar disparities.</p>
+        <p>Earlier this year, the Columbia Journalism Review set out to understand the scope of the problem. Working with the ad agency TBWA/Chiat/Day/New York, our researchers sampled 3,600 articles about missing people that appeared last year, between January and November of 2021. We looked only at US news organizations, including TV, radio, newspapers, and online outlets. We then matched that sample with age, gender, and race classifiers tracked by NamUS, matching missing persons mentioned in the coverage to the data provided by NamUS.</p>
+        <p>What we found shows how little has changed in the last two decades. If you&rsquo;re young, white, female, and a resident of a big city, the coverage you&rsquo;d receive if you went missing is vastly out of proportion.</p>
+        <p>For example, a white young adult woman who is reported missing in New York could be covered in 67 news stories, according to the CJR data, but a Latino male of the same age would appear in only 17. A middle-aged Black man who goes missing would be expected to receive four or fewer mentions in the press. A Black man who went missing in St. Louis, for instance, would only garner 12 news stories, while a young white woman from the same town would attract 10 times the media coverage.</p>
+        <p>To highlight the scale of the problem, CJR has developed a tool to test your own newsworthiness. By entering basic demographic data (none of which is saved by CJR) at <a href="https://areyoupressworthy.com" target="_blank">www.areyoupressworthy.com</a>, you can calculate your own worth, according to the American press.</p>
+        <p>Our hope is to force change from readers and viewers. Two decades of op-eds and research have not shifted ingrained newsroom habits; reporters continue to revert to skewed coverage, ignoring a much bigger story.</p>
+        <p>Go to <a href="https://areyoupressworthy.com" target="_blank">www.areyoupressworthy.com</a>. Share your findings on social media. And put pressure on your local newsroom when you see gaps in the coverage of your own community, so we won&rsquo;t be back having the same conversation 20 years from now.</p>
+        <p><a href="https://www.cjr.org/analysis/how-much-coverage-are-you-worth.php" target="_blank">Read more from CJR here.</a></p>
+      </article>
+
+      <!-- <article>
+        <h2>What is Columbia
+          <br>Journalism Review?
+        </h2>
+        <p>Columbia Journalism Review is a magazine, published bi-annually by the Columbia Graduate School of Journalism. Globally, this publication is considered the most respected voice in press analysis, shaping the ideas that make media leaders and
+          journalists smarter about their work, and more informed about their industry.
+        </p>
+        <p>Historically, Columbia Journalism Review has acted as a media watchdog and advocate - a role that is critical in today’s world and fitting for an organization dedicated to being the intellectual leader in the rapidly changing world of journalism.</p>
+      </article> -->
+    </section>
+
+    <div id="backgrounds">
+      <div class="bg1 active"><div class="bg"></div></div>
+      <!-- <div class="bg1_duplicate"><div class="bg"></div></div> -->
+      <div class="bg2"><div class="bg"></div></div>
+      <div class="bg3"><div class="bg"></div></div>
+      <div class="bg4 active"><div class="bg"></div></div>
+      <div class="bg4_duplicate"><div class="bg"></div></div>
+      <div class="bg5"><div class="bg"></div></div>
+    </div>
+
+    <div id="down_arrow"></div>
+
+    <div id="progress_bar">
+      <div class="bar"></div>
+    </div>
+
+    <div id="rotate_phone">
+      <img src="https://assets.areyoupressworthy.com/images/rotate_phone.svg" alt="Please rotate your device">
+      <h1>Please rotate your device vertically.</h1>
+    </div>
+
+
+
+    <!-- BEGIN RESULTS TEMPLATE -->
+    <script id="results_template" type="x-tmpl-mustache">
+      {% include 'results.twig' only %}
+    </script>
+    <!-- END RESULTS TEMPLATE -->
+
+    <script src="https://player.vimeo.com/api/player.js"></script>
+    <script src="https://assets.areyoupressworthy.com/js/vendor_bundle.js"></script>
+    <script src="js/master.min.js"></script>
+
+    <script async src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places&callback=initAutocomplete&region=US"></script>
+
+    </body>
+  </html>

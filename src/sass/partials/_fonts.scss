@@ -1,0 +1,126 @@
+
+
+@font-face {
+	font-family: 'ManifoldCF-Medium';
+	// src: url('manifold-cf-medium.eot');
+	src:
+       // url('manifold-cf-medium.eot?#iefix') format('embedded-opentype'),
+       url('https://assets.areyoupressworthy.com/fonts/manifold-cf-medium.woff2') format('woff2'),
+	     url('https://assets.areyoupressworthy.com/fonts/manifold-cf-medium.woff') format('woff'),
+	     // url('manifold-cf-medium.ttf') format('truetype'),
+	     // url('manifold-cf-medium.svg#youworkforthem') format('svg')
+       ;
+	font-weight: normal;
+	font-style: normal;
+}
+
+
+
+@font-face {
+	font-family: 'ManifoldCF-DemiBold';
+	// src: url('manifold-cf-demi-bold.eot');
+	src:
+       // url('manifold-cf-demi-bold.eot?#iefix') format('embedded-opentype'),
+       url('https://assets.areyoupressworthy.com/fonts/manifold-cf-demi-bold.woff2') format('woff2'),
+	     url('https://assets.areyoupressworthy.com/fonts/manifold-cf-demi-bold.woff') format('woff'),
+	     // url('manifold-cf-demi-bold.ttf') format('truetype'),
+	     // url('manifold-cf-demi-bold.svg#youworkforthem') format('svg')
+       ;
+	font-weight: normal;
+	font-style: normal;
+}
+
+
+
+@font-face {
+	font-family: 'ManifoldCF-Bold';
+	// src: url('manifold-cf-bold.eot');
+	src:
+       // url('manifold-cf-bold.eot?#iefix') format('embedded-opentype'),
+       url('https://assets.areyoupressworthy.com/fonts/manifold-cf-bold.woff2') format('woff2'),
+	     url('https://assets.areyoupressworthy.com/fonts/manifold-cf-bold.woff') format('woff'),
+	     // url('manifold-cf-bold.ttf') format('truetype'),
+	     // url('manifold-cf-bold.svg#youworkforthem') format('svg')
+       ;
+	font-weight: normal;
+	font-style: normal;
+}
+
+
+
+@font-face {
+	font-family: 'ManifoldCF-Heavy';
+	     // src: url('manifold-cf-heavy.eot');
+	src:
+       // url('manifold-cf-heavy.eot?#iefix') format('embedded-opentype'),
+       // url('https://assets.areyoupressworthy.com/fonts/manifold-cf-heavy.woff2') format('woff2'),
+	     url('https://assets.areyoupressworthy.com/fonts/manifold-cf-heavy.woff') format('woff'),
+	     // url('https://assets.areyoupressworthy.com/fonts/manifold-cf-heavy.ttf') format('truetype'),
+	     // url('manifold-cf-heavy.svg#youworkforthem') format('svg')
+       ;
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+    font-family: Larken;
+    font-weight: 300;
+    src: url("https://assets.areyoupressworthy.com/fonts/EllenLuff - Larken Thin.otf") format("opentype");
+}
+
+@font-face {
+    font-family: Larken;
+    font-weight: 300;
+    font-style:italic;
+    src: url("https://assets.areyoupressworthy.com/fonts/EllenLuff - Larken Thin Italic.otf") format("opentype");
+}
+
+@font-face {
+    font-family: Larken;
+    font-weight: 400;
+    src: url("https://assets.areyoupressworthy.com/fonts/EllenLuff - Larken Regular.otf") format("opentype");
+}
+
+@font-face {
+    font-family: Larken;
+    font-weight: 800;
+    src: url("https://assets.areyoupressworthy.com/fonts/EllenLuff - Larken Bold.otf") format("opentype");
+}
+
+
+
+%Manifold-Heavy{
+  font-family:'ManifoldCF-Heavy', serif;
+  // font-weight:800;
+}
+
+%Manifold-Bold{
+  font-family:'ManifoldCF-Bold', serif;
+  // font-weight:700;
+}
+
+%Manifold-Demi{
+  font-family:'ManifoldCF-DemiBold', serif;
+  // font-weight:600;
+}
+
+%Manifold-Medium{
+  font-family:'ManifoldCF-Medium', serif;
+  // font-weight:400;
+}
+
+
+%Larken-Bold{
+  font-family:'Larken', serif;
+  font-weight:800;
+}
+
+%Larken-Regular{
+  font-family:'Larken', serif;
+  font-weight:400;
+}
+
+%Larken-Thin{
+  font-family:'Larken', serif;
+  font-weight:300;
+}
